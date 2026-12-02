@@ -1,0 +1,1 @@
+[{"t": 0, "mode": "wide", "dist": 18, "h": 13}, {"t": 5, "mode": "follow", "dist": 6, "h": 3}, {"t": 20, "mode": "orbit", "dist": 5, "h": 2.2, "spin": 0.3}, {"t": 30, "mode": "follow", "dist": 8, "h": 5}, {"t": 45, "mode": "wide", "dist": 16, "h": 12}]

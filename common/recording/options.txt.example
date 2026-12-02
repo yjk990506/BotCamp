@@ -1,0 +1,8 @@
+pauseOnLostFocus:false
+chatVisibility:2
+renderDistance:4
+simulationDistance:5
+maxFps:60
+enableVsync:false
+gamma:1.0
+renderClouds:"false"

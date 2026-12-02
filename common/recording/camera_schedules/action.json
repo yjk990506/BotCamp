@@ -1,0 +1,6 @@
+[{"t": 0, "mode": "tripod", "x": -16, "y": 11, "z": 0},
+ {"t": 5, "mode": "anchor", "dx": -7, "dy": 3.5, "dz": 4},
+ {"t": 16, "mode": "anchor", "dx": -5, "dy": 2.5, "dz": -5},
+ {"t": 28, "mode": "anchor", "dx": -8, "dy": 5, "dz": 1},
+ {"t": 40, "mode": "anchor", "dx": -6, "dy": 3, "dz": 5},
+ {"t": 52, "mode": "tripod", "x": -17, "y": 12, "z": 3}]

@@ -1,0 +1,10 @@
+{
+  "name": "botcamp-minecraft",
+  "private": true,
+  "description": "Mineflayer + RCON tools shared by Botcamp projects",
+  "license": "MIT",
+  "dependencies": {
+    "mineflayer": "4.39.0",
+    "rcon-client": "^5.0.0"
+  }
+}

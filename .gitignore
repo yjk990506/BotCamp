@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv*/
+# Minecraft files are not ours to share: get them from minecraft.net
+server.jar
+*.jar
+world/
+logs/
+eula.txt
+usercache.json
+# local outputs
+*.mp4
+*.webm
+runs/

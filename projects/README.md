@@ -1,0 +1,8 @@
+# Projects
+
+One folder per project, numbered in release order. Each folder is complete on its own: environment, its own training code
+(the algorithm differs per project), configs, trained models, logs and a README with results and how to reproduce them.
+
+| # | Project | Video | Status |
+|---|---|---|---|
+| 01 | 1 AI vs 100 Zombies | coming soon | training |

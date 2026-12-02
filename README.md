@@ -1,0 +1,30 @@
+![Botcamp](assets/banner.png)
+
+# Botcamp
+
+**AI that learns everything from zero.**
+
+Botcamp trains AI from scratch with reinforcement learning and drops it into Minecraft challenges: 1 AI vs 100 zombies,
+army wars, and whatever comes next. No scripts and no hard-coded tactics: every bot starts knowing nothing and learns by
+failing, thousands of times. This repository holds the code behind the videos, so every result can be checked and reproduced.
+
+YouTube: [@BotcampAI](https://www.youtube.com/@BotcampAI)
+
+## Layout
+| Folder | What |
+|---|---|
+| [`projects/`](projects/) | one folder per video project: environment, training code, configs, trained models, logs |
+| [`common/minecraft/`](common/minecraft/) | local Minecraft server setup, bot speed-up patch, RCON tool |
+| [`common/recording/`](common/recording/) | filming the bots in the real game: cinematic camera, client setup |
+| [`characters/`](characters/) | Unit 01 and the team units (Minecraft skins + generator) |
+
+## Projects
+| # | Project | Video |
+|---|---|---|
+| 01 | 1 AI vs 100 Zombies | coming soon |
+
+## Licence
+Code: MIT. Characters (`characters/`): CC BY-NC 4.0, see [`characters/LICENSE`](characters/LICENSE).
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+Minecraft itself is not included: get the game and the server from minecraft.net.
