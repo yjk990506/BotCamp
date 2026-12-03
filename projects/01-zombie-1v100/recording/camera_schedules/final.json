@@ -1,0 +1,3 @@
+[{"t":0,"mode":"follow"},{"t":30,"mode":"wide"},{"t":38,"mode":"follow"},{"t":75,"mode":"wide","yaw0":2.4},{"t":83,"mode":"follow","dist":6,"h":4},
+ {"t":120,"mode":"orbit","dist":7,"h":4,"spin":0.1},{"t":131,"mode":"follow"},{"t":165,"mode":"wide","yaw0":4.2},{"t":173,"mode":"follow","dist":6,"h":4},
+ {"k":90,"mode":"follow","dist":5.5,"h":3.6},{"k":97,"mode":"orbit","dist":6,"h":3,"spin":0.15}]

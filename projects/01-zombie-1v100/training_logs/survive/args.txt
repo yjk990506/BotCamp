@@ -1,0 +1,1 @@
+{'iters': 1500, 'envs': 8, 'T': 128, 'lr': 0.0003, 'gamma': 0.99, 'game': 'mczombie', 'kw': '{"speed": 10, "total": 100, "steps": 6000, "wave": 100, "kit": "basic", "rew": "survive"}', 'seed': 0, 'threads': 4, 'out': 'runs/v5_survive', 'init': None}

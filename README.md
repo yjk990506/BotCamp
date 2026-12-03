@@ -21,7 +21,7 @@ YouTube: [@BotcampAI](https://www.youtube.com/@BotcampAI)
 ## Projects
 | # | Project | Video |
 |---|---|---|
-| 01 | 1 AI vs 100 Zombies | coming soon |
+| 01 | [1 AI vs 100 Zombies](projects/01-zombie-1v100/) | [watch](https://youtu.be/anQTqGqnG2M) |
 
 ## Licence
 Code: MIT. Characters (`characters/`): CC BY-NC 4.0, see [`characters/LICENSE`](characters/LICENSE).
