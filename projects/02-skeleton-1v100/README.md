@@ -3,7 +3,9 @@
 One bot, an iron sword, a shield, and 100 skeletons with bows around it in a walled arena. The bot first copies a hand-written
 fighter (imitation), then keeps learning from reward alone (PPO). Everything it does in the video is decided by the trained network.
 
-Video: coming soon
+[![1 AI vs 100 Skeletons: 0 Kills](https://img.youtube.com/vi/QN0MOtqll5g/maxresdefault.jpg)](https://youtu.be/QN0MOtqll5g)
+
+Video: https://youtu.be/QN0MOtqll5g
 
 ## Rules
 - Kit: iron sword + shield (both unbreakable). No armour, no potions.
