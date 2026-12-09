@@ -6,3 +6,4 @@ One folder per project, numbered in release order. Each folder is complete on it
 | # | Project | Video | Status |
 |---|---|---|---|
 | 01 | [1 AI vs 100 Zombies](01-zombie-1v100/) | [watch](https://youtu.be/anQTqGqnG2M) | done |
+| 02 | [1 AI vs 100 Skeletons](02-skeleton-1v100/) | coming soon | done |

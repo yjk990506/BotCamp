@@ -1,0 +1,33 @@
+{
+ "variants": {
+  "v4c": {
+   "phased": true,
+   "cd": 7,
+   "reach": 3.0,
+   "lat": 0.3,
+   "near": 2.6,
+   "back": 1.6,
+   "far_shield": 5.0,
+   "wall_r": 12.0,
+   "corner_r": 17.0,
+   "hold_chase": 3.5,
+   "hunt_alive": 15,
+   "escape_hit": true
+  }
+ },
+ "args": {
+  "variants": "v4c",
+  "envs": 24,
+  "workers": 6,
+  "games": 0,
+  "minutes": 150.0,
+  "record": "runs/expert_demos/spawn_fix",
+  "shard_eps": 200,
+  "out": "",
+  "speed": 1,
+  "rew": "skel",
+  "steps": 6000,
+  "spawn_fix": true,
+  "extra": "{}"
+ }
+}

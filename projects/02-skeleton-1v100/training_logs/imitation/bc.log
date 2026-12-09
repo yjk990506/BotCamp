@@ -1,0 +1,14 @@
+train 7600 games 1655047 steps | val 585 games 126201 steps
+ep 1 100s lr 1.0e-03 train ce 3.589 vl 6.568 | val ce 3.253 vl 6.009 acc move 0.447 jump 1.000 turn 0.605 use 0.903 v_mae 2.95
+ep 2 176s lr 9.8e-04 train ce 3.099 vl 5.326 | val ce 2.936 vl 4.885 acc move 0.558 jump 1.000 turn 0.623 use 0.904 v_mae 2.58
+ep 3 249s lr 9.3e-04 train ce 2.841 vl 4.884 | val ce 2.738 vl 4.947 acc move 0.600 jump 1.000 turn 0.635 use 0.905 v_mae 2.61
+ep 4 321s lr 8.5e-04 train ce 2.647 vl 4.825 | val ce 2.490 vl 4.428 acc move 0.632 jump 1.000 turn 0.701 use 0.905 v_mae 2.40
+ep 5 394s lr 7.5e-04 train ce 2.324 vl 4.587 | val ce 2.143 vl 4.399 acc move 0.683 jump 1.000 turn 0.783 use 0.905 v_mae 2.41
+ep 6 466s lr 6.3e-04 train ce 2.052 vl 4.501 | val ce 1.930 vl 4.259 acc move 0.723 jump 1.000 turn 0.859 use 0.905 v_mae 2.34
+ep 7 538s lr 5.0e-04 train ce 1.870 vl 4.320 | val ce 1.784 vl 4.453 acc move 0.762 jump 1.000 turn 0.888 use 0.907 v_mae 2.44
+ep 8 609s lr 3.7e-04 train ce 1.731 vl 4.258 | val ce 1.676 vl 4.333 acc move 0.798 jump 1.000 turn 0.910 use 0.914 v_mae 2.39
+ep 9 680s lr 2.5e-04 train ce 1.644 vl 4.242 | val ce 1.610 vl 4.146 acc move 0.811 jump 1.000 turn 0.921 use 0.928 v_mae 2.32
+ep 10 750s lr 1.5e-04 train ce 1.584 vl 4.153 | val ce 1.562 vl 4.187 acc move 0.822 jump 1.000 turn 0.930 use 0.933 v_mae 2.34
+ep 11 822s lr 6.7e-05 train ce 1.554 vl 4.120 | val ce 1.545 vl 4.282 acc move 0.825 jump 1.000 turn 0.934 use 0.938 v_mae 2.37
+ep 12 894s lr 1.7e-05 train ce 1.542 vl 4.144 | val ce 1.540 vl 4.239 acc move 0.825 jump 1.000 turn 0.934 use 0.940 v_mae 2.36
+done; best val ce 1.54

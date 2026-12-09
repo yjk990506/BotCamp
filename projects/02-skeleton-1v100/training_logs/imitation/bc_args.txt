@@ -1,0 +1,1 @@
+{'data': 'runs/expert_demos/spawn_fix', 'out': 'runs/skel06_bc', 'epochs': 12, 'bs': 64, 'lr': 0.001, 'hid': 128, 'smooth': 0.05, 'gamma': 0.99, 'val': 3, 'threads': 8, 'seed': 0}
