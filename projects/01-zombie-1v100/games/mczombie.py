@@ -1,8 +1,8 @@
 """1 AI vs 100 ZOMBIES in Minecraft, through ../zombie_env.js (local server must be running).
 One bot per arena with iron sword, iron axe, bow + 32 arrows, shield, 24 cobblestone, iron helmet and chestplate. Zombies
 come in growing waves (3, 5, 7, ...) up to `total`; the episode ends at death, when all are killed, or after `steps` steps.
-Reward: +1 per zombie killed, +0.15 per zombie hurt (v2), -0.5 x damage taken / 20, -3 on death, +3 for clearing all.
-Action = move (7) x jump (2) x turn (5) x use (7) = 490; use: none, melee, hold sword, hold axe, bow (v2: one press = full draw, auto release), place block below, shield.
+Reward: +1 per zombie killed, +0.15 per zombie hurt, -0.5 x damage taken / 20, -3 on death, +3 for clearing all.
+Action = move (7) x jump (2) x turn (5) x use (7) = 490; use: none, melee, hold sword, hold axe, bow (one press = full draw, auto release), place block below, shield.
 """
 import atexit, json, os, subprocess
 import numpy as np
@@ -12,7 +12,7 @@ N_MOVE, N_JUMP, N_TURN, N_USE = 7, 2, 5, 7
 USES = ["none", "melee", "sword", "axe", "bow", "block", "shield"]
 
 
-# basic kit (v5): sword + shield only, so the agent chooses among none / melee / shield (indices into USES)
+# basic kit: sword + shield only, so the agent chooses among none / melee / shield (indices into USES)
 BASIC_USES = [0, 1, 6]
 
 
@@ -29,13 +29,13 @@ class Mczombie:
     N_ACTIONS = N_MOVE * N_JUMP * N_TURN * N_USE
 
     def __init__(self, n_env=8, seed=0, speed=5, total=100, steps=1200, wave=100, extra_env=None, workers=1, kit="full", rew="v3", timepen=0.0):
-        # kit "basic" = iron sword + shield, natural regeneration (v5); rew = "survive" / "fight" / "v3" (see zombie_env.js)
+        # kit "basic" = iron sword + shield, natural regeneration; rew = "survive" / "fight" / "v3" (see zombie_env.js)
         self.use_map = BASIC_USES if kit == "basic" else None
         self.n_use = len(self.use_map) if self.use_map else N_USE
         self.N_ACTIONS = N_MOVE * N_JUMP * N_TURN * self.n_use
         self.ep_log = []   # per finished episode: kills, steps, died, cleared, hits
         extra_env = dict(extra_env or {}, Z_KIT=kit, Z_REW=rew, Z_TIMEPEN=str(timepen))
-        # workers > 1: split the arenas over several Node processes (one Node process drives ~8 bots at most; 2026-12-02 benchmark)
+        # workers > 1: split the arenas over several Node processes (one Node process keeps up with about 8 bots)
         self.E, self.N = n_env, 1
         base = dict(os.environ, MC_SPEED=str(speed), Z_TOTAL=str(total), Z_STEPS=str(steps), Z_WAVE=str(wave), **(extra_env or {}))
         sizes = [n_env // workers + (1 if w < n_env % workers else 0) for w in range(workers)]

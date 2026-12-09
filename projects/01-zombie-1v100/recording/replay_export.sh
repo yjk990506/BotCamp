@@ -1,7 +1,7 @@
 #!/bin/bash
 # Export a Flashback replay to video with the camera written by replay_cam.py (GUI driven with xdotool on the hidden screen :98).
-# Restarts the client (it auto-joins the demo server), kicks it to reach the menus, opens the replay BY FILE NAME order (the replay is
-# copied to replays/ as zzz_<name>.zip is NOT needed: the list is sorted by created date, so we touch nothing and pick by search box).
+# Restarts the client (it auto-joins the demo server), kicks it to reach the menus, opens the replay by typing its name into the
+# replay list's search box (the list is sorted by date, so nothing has to be renamed).
 # Usage: replay_export.sh <name> [out.mp4]     needs watch/replay/<name>.json (replay path) and <name>.cam.json (start/end ticks)
 # 1080p60 H.264. Slow: about 15x real time on WSL software rendering. One export at a time.
 set -e

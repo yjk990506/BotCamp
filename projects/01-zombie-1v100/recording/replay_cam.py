@@ -1,13 +1,12 @@
 # Write the camera path for a Flashback replay (recorded by replay_record.sh) as editor-state keyframes, computed from the episode log.
-# This is the old renderer's camera (studio/src/short/ZombieKit.tsx zcams) on the real game: nothing is filmed live, so the camera
-# can be changed any time and the export is frame-perfect.
+# Nothing is filmed live: the camera is computed afterwards, so it can be changed any time and the export is frame-perfect.
 # Usage: replay_cam.py <name> [schedule.json] [--offset S]
 #   schedule: [{"t": game seconds | "k": kill count | "te": seconds before the end, "mode": "follow"|"wide"|"top"|"orbit", ...params}, ...]
 #   (hard cuts between entries); default = follow
 #   --offset: seconds added to the log->replay tick mapping (kick latency), default 0.3
 # Writes mc/client/flashback/editor_states/<replay uuid>.json and watch/replay/<name>.cam.json (export range in ticks).
 import json, sys, math, zipfile, os
-H = os.environ['BOTCAMP_WORK'];   # workspace folder (lab/, mc/client/ inside) name = sys.argv[1]
+H = os.environ['BOTCAMP_WORK']; name = sys.argv[1]   # workspace folder (lab/, mc/client/ inside)
 args = [a for a in sys.argv[2:] if not a.startswith('--')]
 off = float(sys.argv[sys.argv.index('--offset') + 1]) if '--offset' in sys.argv else 0.3
 sched = json.load(open(args[0])) if args else [{"t": 0, "mode": "follow"}]
@@ -29,7 +28,7 @@ def gtime(tick):                             # replay tick -> game time (log sec
 def at(t):                                   # agent position (arena-relative) at game time t, linear between log frames
     x = min(max(t / DT, 0), N - 1); i = min(int(x), N - 2); k = x - i
     return (pos[i][0] + (pos[i + 1][0] - pos[i][0]) * k, pos[i][1] + (pos[i + 1][1] - pos[i][1]) * k)
-def smooth(t, win=1.2, n=12):                # average of the last `win` seconds (old renderer: smoothAgent)
+def smooth(t, win=1.2, n=12):                # average of the last `win` seconds
     xs = [at(t - win * j / n) for j in range(n + 1)]; return (sum(p[0] for p in xs) / len(xs), sum(p[1] for p in xs) / len(xs))
 def shot(S, t):                              # -> camera position, aim point (world coords)
     x, z = smooth(t, S.get('win', 1.2)); m = S['mode']

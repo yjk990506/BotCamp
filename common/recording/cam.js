@@ -9,7 +9,7 @@
 // schedule.json: [{"t": 0, "mode": "tripod", "x": -16, "y": 11, "z": 0}, {"t": 5, "mode": "anchor", "dx": -7, "dy": 3.5, "dz": 4}, ...]
 const {Rcon} = require('rcon-client');
 const fs = require('fs');
-const PORT = Number(process.env.RCON_PORT || 25576), VIEWER = process.env.CAM_VIEWER || 'Filmer', TARGET = process.env.CAM_TARGET || 'Unit01';
+const PORT = Number(process.env.RCON_PORT || 25576), VIEWER = process.env.CAM_VIEWER || 'Filmer', TARGET = process.env.CAM_TARGET || 'Bot01';
 const AX = Number(process.env.CAM_ARENA_X || 3000), AY = Number(process.env.CAM_ARENA_Y || -60), AZ = 0;
 const arg = process.argv[2] || 'follow', DUR = Number(process.argv[3] || 600), SPEED = Number(process.env.CAM_SPEED || 1);   // DUR in real seconds
 const schedule = arg.endsWith('.json') ? JSON.parse(fs.readFileSync(arg, 'utf8')) : [{t: 0, mode: arg}];

@@ -1,6 +1,6 @@
-"""Botcamp characters: Unit 01 (cyan) and the team units (red, blue, yellow), as 64x64 Minecraft Java skins.
-Visor-bot design: dark visor with two white dot eyes, white gloves and boots, unit number on the chest.
-Run: python3 make_character.py   ->  skins/botcamp_<team>.png (unit 01) and skins/botcamp_<team>_<NN>.png (units 02-12)
+"""Botcamp characters: Bot01 (cyan) and the team bots (red, blue, yellow), as 64x64 Minecraft Java skins.
+Visor-bot design: dark visor with two white dot eyes, white gloves and boots, bot number on the chest.
+Run: python3 make_character.py   ->  skins/botcamp_<team>.png (bot 01) and skins/botcamp_<team>_<NN>.png (bots 02-12)
 Add a team: put a colour in TEAMS and run again."""
 import os
 import random

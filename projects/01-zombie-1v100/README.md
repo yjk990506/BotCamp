@@ -1,6 +1,6 @@
 # 01 · 1 AI vs 100 Zombies
 
-One bot, an iron sword, a shield, and 100 zombies in a walled 24x24 arena. The bot starts with a random neural network and
+One bot, an iron sword, a shield, and 100 zombies in a walled 25x25 arena. The bot starts with a random neural network and
 learns only from reward (PPO). Everything it does in the video is decided by the trained network.
 
 [![1 AI vs 100 Zombies](https://img.youtube.com/vi/anQTqGqnG2M/maxresdefault.jpg)](https://youtu.be/anQTqGqnG2M)

@@ -1,5 +1,5 @@
 // 1 AI vs 100 zombies, for RL. Python talks to this over stdin/stdout (one JSON per line).
-// K arenas (24x24, barrier walls), one bot per arena with an iron sword, iron axe, bow + arrows, shield and cobblestone.
+// K arenas (25x25 inside, barrier walls), one bot per arena with an iron sword, iron axe, bow + arrows, shield and cobblestone.
 // Zombies arrive in growing waves (3, 5, 7, ... up to TOTAL). Episode ends when the bot dies, all TOTAL zombies are dead,
 // or MAX_STEPS pass. One step = REPEAT physics ticks (0.1 s of game time).
 // Actions: [move 0-6, jump 0-1, turn 0-4, use 0-6]; use: 0 none, 1 melee hit, 2 hold sword, 3 hold axe, 4 bow (draw, release
@@ -14,11 +14,11 @@ const fs = require('fs');
 
 const REPEAT = 2, HALF = 12, GAP = 60, X0 = 3000, Y = -60;
 const TOTAL = Number(process.env.Z_TOTAL || 100), MAX_STEPS = Number(process.env.Z_STEPS || 1200), WAVE_EVERY = Number(process.env.Z_WAVE || 100);
-const HIT_REW = Number(process.env.Z_HIT || 0.15), MELEE_REW = Number(process.env.Z_MELEE || 0.3);   // v2c: arrows per hurt zombie; melee scaled by charge
-// Z_KIT=basic (v5, 2026-12-02): iron sword + shield only, no armor, no strength; natural regeneration on and never hungry (= the normal
-// game for a fed player). Default kit = v1-v4. Z_SCRIPT=1: a hand-written policy replaces the actions (feasibility check, not RL).
+const HIT_REW = Number(process.env.Z_HIT || 0.15), MELEE_REW = Number(process.env.Z_MELEE || 0.3);   // reward per hurt zombie (arrows); melee scaled by charge
+// Z_KIT=basic: iron sword + shield only, no armor, no strength; natural regeneration on and never hungry (the normal game for a
+// fed player). Default kit = the full kit above. Z_SCRIPT=1: a hand-written policy replaces the actions (a quick sanity check, not RL).
 const KIT = process.env.Z_KIT || 'full', SCRIPT = !!process.env.Z_SCRIPT;
-// Z_REW (v5 story stages): 'survive' = +SURV per step alive, -3 on death (nothing for kills); 'fight' = survive + v3 combat reward
+// Z_REW: 'survive' = +SURV per step alive, -3 on death (nothing for kills); 'fight' = survive + the combat reward
 // (+1 per kill, melee reward scaled by attack charge, -0.5 x damage/20, +3 for clearing all); 'v3' (default) = combat reward only.
 // Z_TIMEPEN = cost per step (makes slow, kiting wins worth less). Per-episode results go out in info.eps.
 const REW_MODE = process.env.Z_REW || 'v3', SURV = Number(process.env.Z_SURV || 0.01), TIMEPEN = Number(process.env.Z_TIMEPEN || 0);
@@ -138,8 +138,8 @@ async function apply(i, act) {
     if (z) { b.attack(z); A.meleeRew += MELEE_REW * (0.2 + 0.8 * c * c) ** 2; A.meleeStep = true; } else b.swingArm();
     A.ev.push(['swing']);
   }
-  // v2: one press starts a full draw; it keeps drawing on its own and releases after 10 steps (moving/turning still allowed);
-  // while drawing, the other uses are ignored (v2b: cancelling made shots almost impossible to complete)
+  // bow: one press starts a full draw; it keeps drawing on its own and releases after 10 steps (moving/turning still allowed);
+  // while drawing, the other uses are ignored (letting them cancel the draw made shots almost impossible to finish)
   if (use === 4 && A.draw < 0 && A.arrows > 0) {
     if (A.held !== 2) { A.held = 2; b.setQuickBarSlot(2); }
     b.activateItem(); A.draw = A.t;
@@ -212,7 +212,7 @@ async function waitTicks(n) {
   await Promise.race([Promise.all(live.map((b) => new Promise((res) => {
     let c = 0; const done = () => { b.removeListener('physicsTick', h); b.removeListener('death', done); res(); };
     const h = () => { if (++c >= n) done(); }; b.on('physicsTick', h); b.once('death', done);
-  }))), sleep(Math.max(400, 3 * n * 50 / (Number(process.env.MC_SPEED) || 1)))]);   // 2026-12-03: the cap must scale with the clock; at MC_SPEED 0.15 a fixed 400 ms cut steps short
+  }))), sleep(Math.max(400, 3 * n * 50 / (Number(process.env.MC_SPEED) || 1)))]);   // the cap must scale with the clock: at MC_SPEED 0.15 a fixed 400 ms cut steps short
 }
 
 async function init(k) {
@@ -245,10 +245,10 @@ function snap(i) {
     ev: A.ev, kills: A.kills, placed: A.placed.slice()};
 }
 
-// Clock sync (2026-12-03): the bots' physics (and so the env step) run on a client clock at MC_SPEED x real time, the world on
+// Clock sync: the bots' physics (and so the env step) run on a client clock at MC_SPEED x real time, the world on
 // the server's ticks. When the server falls behind (many zombies, 8 arenas, speed 10) the bots got up to ~2x more moves and
-// actions per world tick than a real player: v5_fight (trained that way) clears 100 with the world at half speed and dies in
-// ~15 s without it. Fix: once a second read the server's real tick time and slow the bots' clock to match (Z_SYNC=0 turns it off).
+// actions per world tick than a real player: a policy trained that way clears 100 with the world at half speed and dies in
+// ~15 s without it (see README). Fix: once a second read the server's real tick time and slow the bots' clock to match (Z_SYNC=0 turns it off).
 const BASE_SPEED = Number(process.env.MC_SPEED) || 1, SYNC = process.env.Z_SYNC !== '0';
 let syncRatio = 1;
 async function syncClock() {
@@ -275,10 +275,10 @@ async function step(acts) {
     if (RECORD && process.env.Z_KILLFILE && (kn || A.t <= 1)) { try { fs.writeFileSync(process.env.Z_KILLFILE, String(A.kills)); } catch (e) {} }   // lets mc/cam.js switch shots on kill count (schedule entries with "k")
     const hn = A.hitsNow || 0; A.hitsNow = 0; A.hits += hn;
     const arrowHits = A.meleeStep ? 0 : hn;   // hurt events in a step without a melee hit are taken as arrow hits
-    let r = kn + HIT_REW * arrowHits + A.meleeRew - 0.5 * lost / 20;   // v2c: spam-hitting paid +0.15 per tiny hit in v2
+    let r = kn + HIT_REW * arrowHits + A.meleeRew - 0.5 * lost / 20;   // combat reward
     if (REW_MODE === 'survive') r = SURV; else if (REW_MODE === 'fight') r += SURV;
     r -= TIMEPEN;
-    A.meleeRew = 0; A.meleeStep = false;   // v2: +HIT_REW per zombie hurt (v1 had kills only: no kills were ever found)
+    A.meleeRew = 0; A.meleeStep = false;   // +HIT_REW per zombie hurt: with kills alone the bot never found a kill
     for (let k = 0; k < kn; k++) A.ev.push(['kill']);
     let end = false;
     if (died) { r -= 3; end = true; info.deaths++; }

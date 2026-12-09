@@ -12,7 +12,7 @@ for i in $(seq 60); do sleep 3; (cd $H/mc && timeout 8 node rcon.js 25576 list 2
 sleep 12   # world loaded, recording running
 (cd $H/mc && CAM_SPEED=1 exec node cam.js wide 3600 >/dev/null 2>&1) & CAM=$!
 sleep 3
-cd $H/lab && $H/.venv-rl/bin/python zombie_record.py "$POL" $OUT/$NAME.json $SECS --name Unit01 --speed 1 | tail -1
+cd $H/lab && $H/.venv-rl/bin/python zombie_record.py "$POL" $OUT/$NAME.json $SECS --name Bot01 --speed 1 | tail -1
 sleep 2; kill $CAM 2>/dev/null || true
 TK=$(date +%s.%N); (cd $H/mc && node rcon.js 25576 "kick $ACC" >/dev/null)
 sleep 12; Z=$(ls -t $C/flashback/replays/*.zip | head -1); cp "$Z" $OUT/$NAME.zip

@@ -16,12 +16,13 @@ YouTube: [@BotcampAI](https://www.youtube.com/@BotcampAI)
 | [`projects/`](projects/) | one folder per video project: environment, training code, configs, trained models, logs |
 | [`common/minecraft/`](common/minecraft/) | local Minecraft server setup, bot speed-up patch, RCON tool |
 | [`common/recording/`](common/recording/) | filming the bots in the real game: cinematic camera, client setup |
-| [`characters/`](characters/) | Unit 01 and the team units (Minecraft skins + generator) |
+| [`characters/`](characters/) | Bot01 and the team bots (Minecraft skins + generator) |
 
 ## Projects
 | # | Project | Video |
 |---|---|---|
 | 01 | [1 AI vs 100 Zombies](projects/01-zombie-1v100/) | [watch](https://youtu.be/anQTqGqnG2M) |
+| 02 | [1 AI vs 100 Skeletons](projects/02-skeleton-1v100/) | coming soon |
 
 ## Licence
 Code: MIT. Characters (`characters/`): CC BY-NC 4.0, see [`characters/LICENSE`](characters/LICENSE).

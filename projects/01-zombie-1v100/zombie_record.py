@@ -10,9 +10,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("policy"); ap.add_argument("out"); ap.add_argument("max_s", type=float, nargs="?", default=150)
 ap.add_argument("--total", type=int, default=100); ap.add_argument("--greedy", action="store_true")
 ap.add_argument("--speed", type=float, default=1.0, help="game speed (0.5 = half speed, for smooth screen recording on the software-rendered client)")
-ap.add_argument("--kit", default="basic", help="basic = sword + shield + regen (v5); full = v1-v4 kit")
+ap.add_argument("--kit", default="basic", help="basic = sword + shield + regen; full = sword, axe, bow, shield and blocks")
 ap.add_argument("--world", type=float, default=1.0, help="PLACEHOLDER ONLY: world tick rate as a fraction of the bot clock (0.5 = the lagged-training condition, not a fair run)")
-ap.add_argument("--name", default="", help="bot username (e.g. Unit01, so the recording client shows its skin and name tag)")
+ap.add_argument("--name", default="", help="bot username (e.g. Bot01, so the recording client shows its skin and name tag)")
 a = ap.parse_args()
 env = Mczombie(n_env=1, speed=a.speed, total=a.total, steps=int(a.max_s * 10), wave=100, kit=a.kit,
                extra_env={"MC_PORT": "25566", "RCON_PORT": "25576", "Z_RECORD": "1", "Z_PREFIX": "zr", "Z_PRETTY": "1", "Z_TIME": "12550",   # sunset: zombies do not burn (12550/12700 no damage in 20 s; 12400 and earlier burn), far brighter than midnight
