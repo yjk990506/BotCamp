@@ -82,6 +82,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--ent_end", type=float, default=None, help="entropy bonus at the last iteration (linear from --ent); default = constant")
     ap.add_argument("--init", default="", help="start from this checkpoint (actor and critic), e.g. to continue under a changed rule")
+    ap.add_argument("--init_actor_only", action="store_true", help="with --init: load only the actor, the critic starts fresh")
+    ap.add_argument("--stop_after", type=int, default=0, help="end after this many rounds; the lr schedule still follows --iters")
     ap.add_argument("--frozen", default="", help="best-response test: seats 1.. of every room play this fixed checkpoint, only seat 0 learns. "
                     "If seat 0 ends far above an equal share of wins, the fixed policy was exploitable (log column lone_win)")
     a = ap.parse_args()
@@ -103,7 +105,8 @@ def main():
         return c.reshape(B, N * D + G)
     if a.init:
         ck0 = torch.load(a.init); actor.load_state_dict(ck0["actor"])
-        if ck0["cfg"].get("gdim", 0) == G: critic.load_state_dict(ck0["critic"])
+        if a.init_actor_only: print("--init_actor_only: critic starts fresh", flush=True)
+        elif ck0["cfg"].get("gdim", 0) == G: critic.load_state_dict(ck0["critic"])
         else: print("--init: critic input changed (whole-room state), critic starts fresh; actor loaded", flush=True)
     frozen = None; lm = np.ones(B, np.float32)
     if a.frozen:
@@ -122,6 +125,7 @@ def main():
     ha, hc = torch.zeros(B, a.hid), torch.zeros(B, a.hid)
     prev_valid = np.zeros(B, np.float32)   # so the first valid step of every agent counts as an episode start
     for it in range(1, a.iters + 1):
+        if a.stop_after and it > a.stop_after: break
         ent_c = a.ent if a.ent_end is None else a.ent + (a.ent_end - a.ent) * (it - 1) / max(1, a.iters - 1)
         env.stats = env._zero_stats(); sync = []
         ob = np.zeros((T, B, D), np.float32); st = np.zeros((T, B, N * D + G), np.float32); ac = np.zeros((T, B, 4), np.int64)

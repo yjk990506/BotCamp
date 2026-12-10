@@ -51,8 +51,30 @@ Why imitation first: before this, PPO from a random network got nowhere in our t
 alive, about the same as an untrained bot, and a from-scratch run with a step-by-step curriculum never got past a single
 skeleton with half health. Started from the imitation model, PPO took survival from 16 s (rounds 1-10) to 361 s (rounds 941-950). Those
 earlier tries used other kits and rewards, and some ran before a spawn bug was fixed (games often started with far fewer than
-100 skeletons, see `Z_SPAWN_FIX` in `skel_env.js`), so this is not a clean comparison: a from-scratch run with exactly the setup
-above has not been done yet.
+100 skeletons, see `Z_SPAWN_FIX` in `skel_env.js`), so they are not a clean comparison. The control runs below are.
+
+### Control runs: is imitation needed?
+Same environment, reward, settings and length (986 rounds) as stage 2; only the starting point changes. One run each, except
+from scratch (two seeds). Survival = mean of the `ep_s` column of `log.csv` (all four runs measured the same way; this is not the
+same average as the 361 s in Results, which comes from `episodes.csv`).
+
+| Start | Seed | Survival, rounds 1-20 | First round where the 20-round mean passes 200 s | Survival, rounds 937-986 | Own kills per game, rounds 937-986 |
+|---|---|---|---|---|---|
+| imitation, actor + critic (the run in the video) | 0 | 17 s | 343 | 230 s | 0.00 |
+| imitation, actor only (critic starts fresh) | 0 | 17 s | 561 | 185 s | 0.00 |
+| random network | 0 | 8 s | 547 | 188 s | 0.00 |
+| random network | 1 | 8 s | 697 | 195 s | 0.00 |
+
+- Imitation is not needed for the strategy: from a random network PPO also ends up never attacking and holding the shield up
+  (shield blocks 0.3-0.4 -> about 50 per game).
+- The run in the video got there faster (round 343 vs 547-697). With one run per imitation setting this is what happened here,
+  not a measured effect; the two from-scratch seeds alone differ by 150 rounds.
+- Only the imitation start has the "fights, then stops" story: from scratch the bot never learned to fight (own kills about
+  0.6 a game at the start).
+
+Logs: `training_logs/control/<run>/log.csv` (these runs log a few more columns: shield blocks, combos, full-charge hits, curriculum).
+Commands: the stage 2 command below with `--stop_after 986`, plus `--seed 1` (second scratch run), no `--init` (scratch), or
+`--init runs/skel06_bc/bc.pt --init_actor_only` (actor only).
 
 Network (`train_rmappo.py`): 97 inputs -> 2 layers of 128 -> GRU memory (128) -> one output per action part. A critic of the
 same shape estimates the value during training only. PPO: 24 arenas on two local servers at normal game speed, 128 steps per round.
@@ -102,6 +124,7 @@ games' episode logs (not published: they are large, one JSON per game).
 | `models/` | the models shown in the video, in story order: `1_imitation.pt`, `2_ppo_iter0050.pt`, `3_ppo_iter0200.pt`, `4_ppo_iter0950_final.pt` |
 | `training_logs/imitation/` | `bc_args.txt` (exact settings), `bc.log`, `bc_log.csv` (one row per pass), `teacher_games.csv` (one row per teacher game), `teacher_params.json` |
 | `training_logs/ppo/` | `args.txt` (exact settings), `log.csv` (one row per round), `episodes.csv` (one row per game) |
+| `training_logs/control/` | `log.csv` of the three control runs (`scratch_s0`, `scratch_s1`, `bcactor_s0`) |
 | `recording/` | how the footage was made: Flashback replay, camera path computed from the game log, export |
 
 `training_logs/ppo/episodes.csv` columns: round, skeletons dead (all causes), steps (0.1 s), died, all dead (cleared), skeleton
