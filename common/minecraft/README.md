@@ -19,7 +19,8 @@ server becomes the limit: check `/tick query` and lower the speed if the average
 
 ## Tools
 - `rcon.js <port> "<command>" ...`: send server commands, e.g. `node rcon.js 25575 "tick query"`.
-- `patch_mineflayer.js`: adds `MC_SPEED` to Mineflayer's physics clock and fixes the late respawn answer (tested on 4.39.0).
+- `patch_mineflayer.js`: adds `MC_SPEED` to Mineflayer's physics clock, fixes the late respawn answer, and adds an external tick
+  (`MC_EXT_TICK`, used by project 03: the environment ticks the bots itself, so a step is an exact number of ticks). Tested on 4.39.0.
   Safe to run again on an install patched with the older version of this script: it adds only what is missing.
 
 ## Late respawn answer (fixed 2026-12-04)
