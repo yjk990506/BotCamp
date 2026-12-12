@@ -23,7 +23,7 @@ YouTube: [@BotcampAI](https://www.youtube.com/@BotcampAI)
 |---|---|---|
 | 01 | [1 AI vs 100 Zombies](projects/01-zombie-1v100/) | [watch](https://youtu.be/anQTqGqnG2M) |
 | 02 | [1 AI vs 100 Skeletons](projects/02-skeleton-1v100/) | [watch](https://youtu.be/QN0MOtqll5g) |
-| 03 | [AI vs AI: Die or Be Saved](projects/03-die-or-be-saved/) | soon |
+| 03 | [AI vs AI: Die or Be Saved](projects/03-die-or-be-saved/) | [watch](https://youtu.be/KzebmADlAEI) |
 
 ## Licence
 Code: MIT. Characters (`characters/`): CC BY-NC 4.0, see [`characters/LICENSE`](characters/LICENSE).

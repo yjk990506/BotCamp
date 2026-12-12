@@ -4,6 +4,10 @@ Two bots share a small room for 60 seconds. **Red wins if it dies. Blue wins if 
 Each bot has its own network and learns only by playing the other (independent PPO). Everything they do in the video is decided
 by the trained networks.
 
+[![AI vs AI: Die or Be Saved](https://img.youtube.com/vi/KzebmADlAEI/maxresdefault.jpg)](https://youtu.be/KzebmADlAEI)
+
+Video: https://youtu.be/KzebmADlAEI
+
 ## Rules
 - A game lasts 60 s (600 decisions, one every 0.1 s). Red dies before that: Red wins. Otherwise Blue wins. There is no draw.
 - Every game is a new random room (`rooms.js`): 5x5, 7x7 or 9x9 inside, 30 high, with a random mix of lava pits (some fenced with
