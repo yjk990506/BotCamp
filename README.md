@@ -27,6 +27,3 @@ YouTube: [@BotcampAI](https://www.youtube.com/@BotcampAI)
 
 ## Licence
 Code: MIT. Characters (`characters/`): CC BY-NC 4.0, see [`characters/LICENSE`](characters/LICENSE).
-
-NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
-Minecraft itself is not included: get the game and the server from minecraft.net.
