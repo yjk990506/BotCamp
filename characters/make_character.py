@@ -1,6 +1,7 @@
 """Botcamp characters: Bot01 (cyan) and the team bots (red, blue, yellow), as 64x64 Minecraft Java skins.
 Visor-bot design: dark visor with two white dot eyes, white gloves and boots, bot number on the chest.
-Run: python3 make_character.py   ->  skins/botcamp_<team>.png (bot 01) and skins/botcamp_<team>_<NN>.png (bots 02-12)
+Run: python3 make_character.py   ->  skins/botcamp_<team>.png (bot 01) and skins/botcamp_<team>_<NN>.png (bots 02-12),
+     skins/botcamp_chaser.png (red, C) and botcamp_evader.png (cyan, E) for 1v1 tag
 Add a team: put a colour in TEAMS and run again."""
 import os
 import random
@@ -58,6 +59,14 @@ DIGITS = {'0': ['###', '#.#', '#.#', '#.#', '###'], '1': ['.#', '##', '.#', '.#'
           '9': ['###', '#.#', '###', '..#', '###']}
 
 
+# role letters for 1v1 games (chest and back), 4 wide x 6 tall, x 2..5, rows 1..6 (row 8 is the belt)
+LETTERS = {'C': ['####', '#...', '#...', '#...', '#...', '####'], 'E': ['####', '#...', '###.', '#...', '#...', '####']}
+
+
+def letter_pixels(ch):
+    return {(2 + c, 1 + r) for r, row in enumerate(LETTERS[ch]) for c, v in enumerate(row) if v == '#'}
+
+
 def number_pixels(n):
     pts = set()
     for x0, d in ((1, f'{n:02d}'[0]), (5, f'{n:02d}'[1])):
@@ -67,7 +76,8 @@ def number_pixels(n):
 
 
 def unit(team_rgb, number):
-    T, s, num = team_rgb, Skin(), number_pixels(number)
+    T, s = team_rgb, Skin()
+    num = letter_pixels(number) if isinstance(number, str) else number_pixels(number)
 
     def head(f, x, y, w, h):
         if f == 'front' and 2 <= y <= 5 and 1 <= x <= 6:
@@ -79,7 +89,7 @@ def unit(team_rgb, number):
     s.paint('hat', lambda f, x, y, w, h: dk(T, 0.75) if f == 'top' and x in (3, 4) and 1 <= y <= 6 else None)   # helmet ridge
 
     def body(f, x, y, w, h):
-        if f == 'front' and (x, y) in num:
+        if f in ('front', 'back' if isinstance(number, str) else 'front') and (x, y) in num:
             return WHITE
         if y == 8:
             return BELT
@@ -99,4 +109,7 @@ if __name__ == '__main__':
         for n in range(1, 13):
             random.seed(8)   # fixed noise: every run gives the same files
             unit(c, n).save(os.path.join(out, f'botcamp_{t}.png' if n == 1 else f'botcamp_{t}_{n:02d}.png'))
+    for t, ch, nm in (('red', 'C', 'chaser'), ('cyan', 'E', 'evader')):   # 1v1 tag: role letter instead of a number
+        random.seed(8)
+        unit(TEAMS[t], ch).save(os.path.join(out, f'botcamp_{nm}.png'))
     print('skins written to', out)

@@ -7,3 +7,5 @@ One folder per project, numbered in release order. Each folder is complete on it
 |---|---|---|---|
 | 01 | [1 AI vs 100 Zombies](01-zombie-1v100/) | [watch](https://youtu.be/anQTqGqnG2M) | done |
 | 02 | [1 AI vs 100 Skeletons](02-skeleton-1v100/) | [watch](https://youtu.be/QN0MOtqll5g) | done |
+| 03 | [AI vs AI: Die or Be Saved](03-die-or-be-saved/) | [watch](https://youtu.be/KzebmADlAEI) | done |
+| 04 | [AI vs AI: Tag](04-tag/) | coming soon | done |
