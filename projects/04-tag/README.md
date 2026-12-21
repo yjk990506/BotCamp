@@ -4,7 +4,9 @@ Two bots play tag. **The Chaser (red) wins if it touches the Evader (cyan). The 
 Each bot has its own network and learns only by playing the other. At the start neither knows anything; everything they do in the
 video is decided by the trained networks.
 
-Video: coming soon
+[![AI vs AI: Tag](https://img.youtube.com/vi/3ocUoO1vLdI/maxresdefault.jpg)](https://youtu.be/3ocUoO1vLdI)
+
+Video: https://youtu.be/3ocUoO1vLdI
 
 ## Rules (try 4, the version in the video's final games)
 - 18 x 18 court, 3 to 5 square boxes (2 x 2 or 3 x 3, two blocks high) placed at random every game; the court always stays one connected space.
