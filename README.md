@@ -25,6 +25,7 @@ YouTube: [@BotcampAI](https://www.youtube.com/@BotcampAI)
 | 02 | [1 AI vs 100 Skeletons](projects/02-skeleton-1v100/) | [watch](https://youtu.be/QN0MOtqll5g) |
 | 03 | [AI vs AI: Die or Be Saved](projects/03-die-or-be-saved/) | [watch](https://youtu.be/KzebmADlAEI) |
 | 04 | [AI vs AI: Tag](projects/04-tag/) | [watch](https://youtu.be/3ocUoO1vLdI) |
+| 05 | [Blind AI & Ghost AI](projects/05-blind-ghost/) | coming soon |
 
 ## Licence
 Code: MIT. Characters (`characters/`): CC BY-NC 4.0, see [`characters/LICENSE`](characters/LICENSE).
