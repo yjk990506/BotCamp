@@ -4,7 +4,9 @@ Two bots on one team have to cross a floor of magma. **BLIND can walk but sees n
 step it can only show one of 5 colours.** Nobody tells either of them what the colours mean. They start from random behaviour and, by
 playing the game over and over, end up with a small code of their own that gets BLIND across in about 96% of games.
 
-Video: coming soon
+[![Blind AI & Ghost AI](https://img.youtube.com/vi/utzY0xs52nU/maxresdefault.jpg)](https://youtu.be/utzY0xs52nU)
+
+Video: https://youtu.be/utzY0xs52nU
 
 ## The game
 - A course 7 tiles wide and 12 rows long. Every game has a fresh layout: a zig-zag safe path from the start to the far side, and magma on
