@@ -5,7 +5,9 @@ scores when its own teammate **TESTER** gets further on the same course, so an i
 from zero and train against each other for 2,000 rounds. Then RUNNER takes a final exam on 10 courses built by a human, against
 **SOLO**, a runner that practised the same 2,000 rounds alone on random courses.
 
-Video: coming soon
+[![AI vs AI: Parkour](https://img.youtube.com/vi/CtN1kFAmpeg/maxresdefault.jpg)](https://youtu.be/CtN1kFAmpeg)
+
+Video: https://youtu.be/CtN1kFAmpeg
 
 ## The game
 - A course is a start pad (3x3) and 8 platforms, each a single block. MAKER chooses each platform relative to the previous one:
