@@ -1,0 +1,17 @@
+{
+ "dr_s3": {
+  "ckpt": "it1999.pt",
+  "straight_3gap": 0.953125,
+  "straight_4gap": 0.0,
+  "stairs_up": 0.484375,
+  "zigzag": 0.765625,
+  "up_and_side": 0.21875,
+  "drops_long": 0.765625,
+  "headhitter_run": 0.59375,
+  "headhitter_long": 0.84375,
+  "low_ceiling_landing": 0.53125,
+  "mixed": 0.4375,
+  "held_out_mean": 0.559375,
+  "random_512": 0.1171875
+ }
+}

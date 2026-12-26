@@ -1,0 +1,17 @@
+{
+ "dr_s6": {
+  "ckpt": "it1999.pt",
+  "straight_3gap": 0.875,
+  "straight_4gap": 0.0,
+  "stairs_up": 0.890625,
+  "zigzag": 0.515625,
+  "up_and_side": 0.1875,
+  "drops_long": 0.15625,
+  "headhitter_run": 0.0,
+  "headhitter_long": 0.96875,
+  "low_ceiling_landing": 0.0,
+  "mixed": 0.109375,
+  "held_out_mean": 0.3703125,
+  "random_512": 0.064453125
+ }
+}

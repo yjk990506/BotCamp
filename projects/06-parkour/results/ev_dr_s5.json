@@ -1,0 +1,17 @@
+{
+ "dr_s5": {
+  "ckpt": "it1999.pt",
+  "straight_3gap": 1.0,
+  "straight_4gap": 0.0,
+  "stairs_up": 1.0,
+  "zigzag": 0.953125,
+  "up_and_side": 0.078125,
+  "drops_long": 0.328125,
+  "headhitter_run": 0.90625,
+  "headhitter_long": 0.953125,
+  "low_ceiling_landing": 0.453125,
+  "mixed": 0.53125,
+  "held_out_mean": 0.6203125,
+  "random_512": 0.140625
+ }
+}

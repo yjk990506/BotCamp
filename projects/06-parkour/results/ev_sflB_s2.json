@@ -1,0 +1,17 @@
+{
+ "sflB_s2": {
+  "ckpt": "it1999.pt",
+  "straight_3gap": 0.9375,
+  "straight_4gap": 0.015625,
+  "stairs_up": 0.984375,
+  "zigzag": 1.0,
+  "up_and_side": 0.234375,
+  "drops_long": 0.3125,
+  "headhitter_run": 0.4375,
+  "headhitter_long": 0.9375,
+  "low_ceiling_landing": 0.53125,
+  "mixed": 0.328125,
+  "held_out_mean": 0.571875,
+  "random_512": 0.14453125
+ }
+}

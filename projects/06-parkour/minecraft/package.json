@@ -1,0 +1,9 @@
+{
+  "name": "botcamp-parkour-minecraft",
+  "private": true,
+  "description": "Runs the trained parkour runners on a real Minecraft 1.21.4 server (pk_real.js) and checks the copied physics (pk_ref.js)",
+  "dependencies": {
+    "mineflayer": "^4.39.0",
+    "rcon-client": "^5.0.0"
+  }
+}
